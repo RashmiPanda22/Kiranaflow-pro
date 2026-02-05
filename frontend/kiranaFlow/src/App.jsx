@@ -63,14 +63,14 @@ function App() {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/products');
+      const res = await axios.get('https://kiranaflow-backend.onrender.com/api/products');
       setProducts(res.data);
     } catch (err) { console.error("Backend connection issue", err); }
   };
 
   const deleteProduct = async (id) => {
     if(window.confirm("Are you sure?")) {
-      await axios.delete(`http://localhost:5000/api/products/delete/${id}`);
+      await axios.delete(`https://kiranaflow-backend.onrender.com/api/products/delete/${id}`)
       fetchProducts();
     }
   };
@@ -78,7 +78,7 @@ function App() {
   const updateStock = async (id, currentQty) => {
     const newQty = prompt("Enter new quantity:", currentQty);
     if (newQty !== null) {
-      await axios.patch(`http://localhost:5000/api/products/update/${id}`, { quantity: Number(newQty) });
+      await axios.patch(`https://kiranaflow-backend.onrender.com/api/products/update/${id}`, { quantity: Number(newQty) });
       fetchProducts();
     }
   };
