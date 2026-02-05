@@ -14,7 +14,7 @@ function AddProduct({ onProductAdded }) {
     e.preventDefault();
     try {
       // Backend API call to add product
-      await axios.post('http://localhost:5000/api/products/add', formData);
+      await axios.post('https://kiranaflow-backend.onrender.com/api/products/add', formData);
       alert("Item Added Successfully!");
       setFormData({ name: '', category: '', price: '', quantity: '', minStock: 10 });
       onProductAdded(); // List refresh karne ke liye
